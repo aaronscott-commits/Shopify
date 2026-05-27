@@ -1,0 +1,2021 @@
+/**
+ * Notus / site-specific CSS.
+ * Keep theme core stylesheets untouched; add overrides here.
+ * Loaded late in <head> (layout/theme.liquid) so cascade favours these rules where order matters.
+ */
+
+/* Londrina Solid — headings (overrides theme “header font” setting via CSS variables below) */
+@font-face {
+  font-family: LondrinaSolid-Regular;
+  src: url('https://cdn.shopify.com/s/files/1/0851/1989/3828/files/LondrinaSolid-Regular.woff?v=1724233240')
+    format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Notus design tokens (legacy custom-style; use here instead of repeating hex) --- */
+:root {
+  --font-heading-family: LondrinaSolid-Regular, 'Londrina Solid', cursive;
+  --font-mega-family: LondrinaSolid-Regular, 'Londrina Solid', cursive;
+  --font-subheading-family: LondrinaSolid-Regular, 'Londrina Solid', cursive;
+
+  --notus-burgundy: #81154f;
+  --notus-burgundy-deep: #800029;
+  --notus-burgundy-hover-soft: #b3196d;
+  --notus-cta-bg: #e3ccd9;
+  --notus-cta-text: #81154f;
+  --notus-cta-hover-bg: #81154f;
+  --notus-cta-hover-text: #fff;
+  /* Solid primary CTAs (CRO winner — was Crazy Egg variant) */
+  --notus-primary-solid-bg: #dc7345;
+  --notus-primary-solid-hover: #e95a18;
+  --notus-primary-solid-text: #fff;
+  --notus-disabled-bg: #dadad9;
+  --notus-disabled-border: #ebebeb;
+  --notus-disabled-text: #343431;
+  --notus-error: #e1332a;
+  --notus-neutral-bg: #f7f7f7;
+  /* CRO / hero “cut paper” panel — shared clip-path + shadow (see block below) */
+  --notus-hero-cut-shadow: #5d0c38;
+  --notus-hero-cut-paper-clip: polygon(
+    0% 1.2%,
+    5% 0%,
+    11% 0.6%,
+    22% 0%,
+    34% 0.9%,
+    48% 0%,
+    61% 0.7%,
+    76% 0%,
+    89% 1%,
+    98% 0%,
+    100% 1.6%,
+    100% 14%,
+    99% 28%,
+    100% 42%,
+    99.3% 56%,
+    100% 71%,
+    99% 85%,
+    100% 100%,
+    93% 99%,
+    79% 100%,
+    64% 98.5%,
+    49% 100%,
+    35% 99%,
+    21% 100%,
+    8% 98%,
+    0% 99%,
+    0% 86%,
+    1.1% 71%,
+    0% 57%,
+    0.9% 42%,
+    0% 28%,
+    1.2% 14%
+  );
+}
+
+/* Theme `components.css`: `.btn--underline::after` uses `background: currentColor` — set text colour to brand burgundy. */
+.btn.btn--underline {
+  color: var(--notus-burgundy);
+}
+
+.btn.btn--underline:hover {
+  color: var(--notus-burgundy-hover-soft);
+}
+
+/* Buttons use Londrina / heading stack (theme `--font-btn-family` often stays body). */
+.btn {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: var(--font-heading-spacing, normal);
+  font-size: 1.8rem !important;
+}
+
+/* Match `.btn` sizing for theme / app buttons that omit `.btn`. */
+:is(.spr-button, .spr-button-primary, .newsletter-form__submit) {
+  font-size: 1.8rem !important;
+}
+
+.kl_reviews__reviews_list.kl_reviews__reviews_list button.kl_reviews__button {
+  font-size: 1.8rem !important;
+}
+
+/* Hero / slideshow underlines inherit slide text (often white on imagery); keep contrast. */
+.f-hero__content .btn--underline,
+.f-slideshow__content .f-slideshow__btn .btn--underline {
+  color: currentColor;
+}
+
+.f-hero__content .btn--underline:hover,
+.f-slideshow__content .f-slideshow__btn .btn--underline:hover {
+  color: currentColor;
+}
+
+/*
+ * --- CRO A/B: hero copy panel — burgundy “cut paper” stack + subtle lift shadow ---
+ * Front fill uses `--notus-cta-text` (brand burgundy); shadow colour is `--notus-hero-cut-shadow`.
+ */
+.f-hero__content {
+  position: relative !important;
+  isolation: isolate !important;
+  padding: 50px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.f-hero__content * {
+  color: #fff !important;
+}
+
+/* Front sheet: main fill + hand-cut outline */
+.f-hero__content::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  background: var(--notus-cta-text) !important;
+  pointer-events: none !important;
+  clip-path: var(--notus-hero-cut-paper-clip) !important;
+}
+
+/* Back shadow layer */
+.f-hero__content::after {
+  content: '' !important;
+  position: absolute !important;
+  z-index: -1 !important;
+  top: 2px !important;
+  left: 2px !important;
+  right: -2px !important;
+  bottom: -2px !important;
+  background: var(--notus-hero-cut-shadow) !important;
+  opacity: 0.68 !important;
+  pointer-events: none !important;
+  clip-path: var(--notus-hero-cut-paper-clip) !important;
+}
+
+.f-hero__content > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Theme `components.css` / `theme.css`: remove focus ring box-shadow on inputs (keep border-radius from theme). */
+.form-control:focus,
+.form-control:focus-visible {
+  box-shadow: none;
+}
+
+/* --- Quantity (+/-) — brand icons only; `.f-quantity` border stays theme light grey (`components.css`) --- */
+.f-quantity__button {
+  color: var(--notus-burgundy) !important;
+}
+
+.f-quantity__button:hover,
+.f-quantity__button:focus-visible {
+  color: var(--notus-burgundy-deep) !important;
+}
+
+.f-quantity__button svg {
+  stroke: currentColor;
+}
+
+/* --- Site navigation (mega menu, promo cards, desktop spacing) — base: assets/site-nav.css --- */
+
+.f-site-nav__dropdown--mega ul.f-grid > li > a {
+  padding: 0;
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-mega-weight);
+  font-style: var(--font-mega-style);
+  font-size: var(--font-h4-size);
+  text-transform: var(--font-mega-transform);
+  letter-spacing: 0.5px;
+  color: var(--color-header-transparent-text) !important;
+  text-decoration: underline;
+}
+
+.f-site-nav__mega-addon .f-custom-card--below {
+  padding-bottom: 1px;
+  background-color: #ffffff;
+}
+
+.f-site-nav__mega-addon .f-custom-card--below .f-custom-card__info {
+  margin-top: 0.4rem;
+}
+
+.f-site-nav__mega-addon .f-custom-card__heading {
+  margin-bottom: 0;
+}
+
+.f-site-nav__mega-addon .f-custom-card__description {
+  margin: 0.8rem 0 0;
+}
+
+.f-site-nav__mega-addon .f-custom-card__info .btn {
+  margin-top: var(--f-card-custom-btn-mt, 2.4rem);
+}
+
+.f-site-nav__mega-addon .f-custom-card__info .btn.btn--underline {
+  margin-top: 0.8rem;
+  color: var(--color-menu-text);
+  font-weight: var(--font-btn-weight);
+}
+
+.f-site-nav__arrow {
+  display: none;
+}
+
+@media (min-width: 1023px) {
+  .f-site-nav__item {
+    font-size: var(--font-h6-size) !important;
+  }
+
+  .f-site-nav--space-md {
+    --nav-item-px: 1rem !important;
+  }
+}
+
+/* --- Header — base: assets/header.css, snippets/header__addons.liquid --- */
+
+.site-header__search-toggle {
+  padding: 0 !important;
+}
+
+.notus-header-donate {
+  margin-inline-start: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.notus-header-donate__link {
+  padding-block: 4px;
+  padding-inline: 20px;
+}
+
+@media (max-width: 1023.98px) {
+  .notus-header-donate {
+    margin-inline-start: 0.6rem;
+  }
+}
+
+/*
+ * Header inline search (snippets/notus-header-inline-search.liquid).
+ * Base: assets/search-drawer.css (.f-search-no-js__field button, .f-search-drawer__field input).
+ * Theme .form-control adds a full box border — legacy UX is bottom rule only, like the drawer field.
+ */
+.header-search-form .f-search-no-js__field {
+  position: relative;
+  max-width: calc(100% - 30px);
+  margin: 0;
+}
+
+.header-search-form .f-search-no-js__field::before {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-border);
+  pointer-events: none;
+  transition: background-color 0.25s ease-in-out;
+}
+
+.header-search-form .f-search-no-js__field:focus-within::before {
+  background-color: var(--color-text-body);
+}
+
+.header-search-form .f-search-no-js__field input.form-control {
+  background-color: transparent;
+  color: var(--color-header-text, var(--color-field-text, #000));
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  line-height: 2.4rem;
+  padding-block: 1.2rem;
+  padding-inline: 0 4.4rem;
+  width: 100%;
+}
+
+.header-search-form .f-search-no-js__field input.form-control:focus,
+.header-search-form .f-search-no-js__field input.form-control:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.header-search-form .f-search-no-js__field input.focus-inset:focus-visible,
+.header-search-form .f-search-no-js__field input.focus-inset:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.header-search-form .f-search-no-js__field input.form-control::placeholder {
+  color: inherit;
+  opacity: 0.55;
+}
+
+/* Desktop header: constrain search width; mid band lets addons wrap (narrower nav column). */
+@media (min-width: 1024px) {
+  .site-header .f-search-no-js__form {
+    width: 220px;
+  }
+}
+
+@media (min-width: 1500px) {
+  .site-header .f-search-no-js__form {
+    width: 400px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .site-header .site-header__addons {
+    flex-wrap: wrap;
+    width: 220px;
+  }
+
+  .site-header .f-search-no-js__form {
+    margin-bottom: 10px;
+  }
+}
+
+/*
+ * Mobile / tablet (<lg): one top row; search strip position:absolute on .site-header__inner with matching padding-bottom.
+ * No display:contents — account/cart/donate stay inside .site-header__addons (selectors must match real DOM).
+ */
+@media (max-width: 1023.98px) {
+  .site-header .site-header__inner {
+    position: relative;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    row-gap: 0;
+    column-gap: 0.4rem;
+    padding-bottom: var(--notus-header-search-row-height, 4.75rem);
+    box-sizing: border-box;
+  }
+
+  .site-header .site-header__right {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .site-header .site-header__addons {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .site-header .site-header__inner > .site-header__left,
+  .site-header .site-header__inner > .site-header__center {
+    order: 1;
+    flex: 0 0 auto;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+
+  .site-header .site-header__inner > .mobile-nav-toggle {
+    order: 2;
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+  }
+
+  .site-header .site-header__inner > .site-header__right {
+    order: 3;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  /* Order inside addons (search is out of flow). Stock account uses .hidden md:block — beat .hidden with !important. */
+  .site-header .site-header__addons header-account.header__account {
+    order: 2;
+    flex: 0 0 auto;
+    display: inline-flex !important;
+    align-items: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .site-header .site-header__addons .site-header__element:has(drawer-opener[data-drawer='#Drawer-Cart']) {
+    order: 3;
+    flex: 0 0 auto;
+  }
+
+  .site-header .site-header__addons .site-header__element.notus-header-donate {
+    order: 4;
+    flex: 0 0 auto;
+  }
+
+  .site-header .header-search-form.notus-header-search-form {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    display: block !important;
+    margin: 0;
+    padding-top: 0.25rem;
+    padding-inline: 0;
+    border-top: none;
+    box-sizing: border-box;
+    z-index: 1;
+  }
+
+  .site-header .header-search-form.notus-header-search-form.f-tablet-hidden {
+    display: block !important;
+  }
+
+  .site-header .header-search-form.notus-header-search-form .site-header__search,
+  .site-header .header-search-form.notus-header-search-form .f-search-no-js__form {
+    display: block !important;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+
+  .site-header .header-search-form.notus-header-search-form .f-search-no-js__field {
+    max-width: none !important;
+    width: 100%;
+    margin: 0;
+  }
+
+  .site-header .site-header__inner > .site-header__left,
+  .site-header .site-header__inner > .site-header__center {
+    margin-inline-end: 0;
+  }
+
+  .site-header .site-header__addons .notus-header-donate {
+    margin-inline-start: 0.25rem;
+  }
+
+  .site-header:has(.header-search-form.notus-header-search-form) {
+    border-bottom: none;
+  }
+}
+
+/* --- Icomoon icon font (replaces SVGs in header, search, drawers, carousels, mobile bar) --- */
+
+@font-face {
+  font-family: icomoon;
+  src: url(https://cdn.shopify.com/s/files/1/0851/1989/3828/files/icomoon.eot?v=72634786);
+  src:
+    url(https://cdn.shopify.com/s/files/1/0851/1989/3828/files/icomoon.eot?v=72634786#iefix) format('embedded-opentype'),
+    url(https://cdn.shopify.com/s/files/1/0851/1989/3828/files/icomoon.ttf?v=72634786) format('truetype'),
+    url(https://cdn.shopify.com/s/files/1/0851/1989/3828/files/icomoon.woff?v=72634786) format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^='icon-'],
+[class*=' icon-'],
+/* Search: header toggles (header__search.liquid + mobile opener in header__addons.liquid); no-js + drawer field */
+drawer-opener[data-drawer='#Drawer-Search'] button.site-header__search-toggle::before,
+.f-search-no-js__field button::before,
+.f-search-drawer__field-icon::before,
+/* Cart: drawer-opener from snippets/cart-link.liquid (no dependency on tippy / translated strings) */
+.site-header__addons drawer-opener[data-drawer='#Drawer-Cart'] .cart-link::before,
+/* Account / log in: shopify-account signed-out slot from snippets/header__addons.liquid */
+header-account.header__account [slot='signed-out-avatar']::before,
+.f-drawer__close::after,
+a.mobile-sticky-bar__link::after,
+.mobile-sticky-bar__link a.btn::after,
+.mobile-nav-toggle button::after,
+.flickity-wrapper .flickity-prev-next-button::before,
+.f-mobile-nav collapsible-tab > .f-mobile-nav__arrow::after,
+.collapsible__item [data-trigger]::after {
+  font-family: icomoon !important;
+  speak: never;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+drawer-opener[data-drawer='#Drawer-Search'] button.site-header__search-toggle svg,
+.f-search-no-js__field button svg,
+.f-search-drawer__field-icon svg {
+  display: none;
+}
+
+drawer-opener[data-drawer='#Drawer-Search'] button.site-header__search-toggle,
+.f-search-no-js__field button,
+.f-search-drawer__field-icon {
+  position: relative;
+}
+
+drawer-opener[data-drawer='#Drawer-Search'] button.site-header__search-toggle::before,
+.f-search-no-js__field button::before,
+.f-search-drawer__field-icon::before {
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+drawer-opener[data-drawer='#Drawer-Search'] button.site-header__search-toggle::before,
+.f-search-no-js__field button::before,
+.f-search-drawer__field-icon::before,
+.site-header__addons drawer-opener[data-drawer='#Drawer-Cart'] .cart-link::before,
+header-account.header__account [slot='signed-out-avatar']::before {
+  color: var(--notus-burgundy) !important;
+  font-size: 30px;
+}
+
+drawer-opener[data-drawer='#Drawer-Search'] button.site-header__search-toggle:hover::before,
+.f-search-no-js__field button:hover::before,
+.site-header__addons drawer-opener[data-drawer='#Drawer-Cart'] .cart-link:hover::before,
+header-account.header__account [slot='signed-out-avatar']:hover::before {
+  color: var(--notus-burgundy-hover-soft) !important;
+}
+
+.icon-Heart::before {
+  content: '\e900';
+}
+
+.icon-Van::before {
+  content: '\e901';
+}
+
+.icon-Bag::before,
+.site-header__addons drawer-opener[data-drawer='#Drawer-Cart'] .cart-link::before {
+  content: '\e902';
+}
+
+.icon-User::before,
+header-account.header__account [slot='signed-out-avatar']::before {
+  content: '\e907';
+}
+
+.icon-Present::before {
+  content: '\e904';
+}
+
+.icon-Search::before,
+drawer-opener[data-drawer='#Drawer-Search'] button.site-header__search-toggle::before,
+.f-search-no-js__field button::before,
+.f-search-drawer__field-icon::before {
+  content: '\e905';
+}
+
+.site-header__addons drawer-opener[data-drawer='#Drawer-Cart'] .cart-link svg,
+header-account.header__account [slot='signed-out-avatar'] svg {
+  display: none;
+}
+
+.cart-link__count {
+  color: #fff !important;
+}
+
+.column-switcher,
+.mobile-nav-toggle svg,
+.mobile-sticky-bar__link svg,
+.f-drawer__close svg,
+.flickity-wrapper .flickity-prev-next-button .flickity-button-icon,
+.collapsible__item [data-trigger] svg {
+  display: none !important;
+}
+
+.f-drawer__close,
+.f-drawer__close::after {
+  color: var(--notus-burgundy) !important;
+}
+
+.f-drawer__close:hover,
+.f-drawer__close:hover::after,
+.f-drawer__close:focus-visible,
+.f-drawer__close:focus-visible::after {
+  color: var(--notus-burgundy-hover-soft) !important;
+}
+
+.f-drawer__close::after {
+  content: '\e90a';
+  font-size: 25px;
+}
+
+.mobile-nav-toggle button::after {
+  color: var(--notus-burgundy-deep);
+  content: '\e90e';
+  font-size: 30px;
+}
+
+.flickity-wrapper .flickity-prev-next-button::before,
+.f-mobile-nav collapsible-tab > .f-mobile-nav__arrow::after,
+.collapsible__item [data-trigger]::after {
+  color: var(--notus-burgundy-deep);
+  font-size: 25px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.collapsible__item [data-trigger]::after {
+  font-size: 20px;
+  left: auto;
+  right: 0;
+  transform: translate3d(0, -50%, 0);
+}
+
+.flickity-wrapper .flickity-prev-next-button:hover::before {
+  color: #fff;
+}
+
+.flickity-wrapper .flickity-prev-next-button.next::before {
+  content: '\e908';
+}
+
+.flickity-wrapper .flickity-prev-next-button.previous::before {
+  content: '\e909';
+}
+
+.f-mobile-nav collapsible-tab > .f-mobile-nav__arrow::after,
+.collapsible__item [data-trigger]::after {
+  content: '\e90b';
+}
+
+.f-mobile-nav collapsible-tab[open] > .f-mobile-nav__arrow::after,
+.collapsible__item[open='true'] [data-trigger]::after {
+  content: '\e906';
+}
+
+a.mobile-sticky-bar__link,
+.mobile-sticky-bar__link a.btn {
+  color: var(--notus-burgundy-deep);
+  padding-bottom: 1rem !important;
+  padding-top: 40px !important;
+  position: relative;
+}
+
+a.mobile-sticky-bar__link::after,
+.mobile-sticky-bar__link a.btn::after {
+  color: var(--notus-burgundy-deep);
+  font-size: 25px;
+  left: 50%;
+  position: absolute;
+  top: 10px;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.mobile-sticky-bar__link:nth-child(1)::after {
+  content: '\e90d';
+}
+
+.mobile-sticky-bar__link:nth-child(2)::after {
+  content: '\e90c';
+}
+
+.mobile-sticky-bar__link:nth-child(3) .btn::after {
+  content: '\e905';
+}
+
+.mobile-sticky-bar__link:nth-child(4) .btn::after {
+  content: '\e902';
+}
+
+/* --- Buttons & CTAs: solid orange primary (CRO winner); header donate = same radius, burgundy fill only --- */
+/* Single selector list — reuse via :is() for base, hover, pseudos, disabled. */
+:is(
+  .btn--primary:not(.notus-header-donate__link),
+  .btn--primary--header:not(.notus-header-donate__link),
+  .btn:not(.btn--plain):not(.btn--underline):not(.notus-header-donate__link),
+  .btn--white,
+  .spr-button,
+  .spr-button-primary,
+  .newsletter-form__submit,
+  .kl_reviews__reviews_list.kl_reviews__reviews_list button.kl_reviews__button,
+  button#checkout.cart__checkout-button.btn--primary,
+  #CartDrawer.f-cart-drawer__form button.btn--primary,
+  .f-cart-drawer__buttons .f-cart-drawer__form .btn--primary,
+  .cart__ctas
+    :is(
+      .btn--primary,
+      .spr-button,
+      .spr-button-primary,
+      .btn--primary--header,
+      .btn:not(.btn--plain):not(.btn--underline),
+      .btn--white
+    )
+) {
+  background-color: var(--notus-primary-solid-bg) !important;
+  border-radius: 3px !important;
+  color: var(--notus-primary-solid-text) !important;
+  text-transform: uppercase !important;
+}
+
+:is(
+  .btn--primary:not(.notus-header-donate__link),
+  .btn--primary--header:not(.notus-header-donate__link),
+  .btn:not(.btn--plain):not(.btn--underline):not(.notus-header-donate__link),
+  .btn--white,
+  .spr-button,
+  .spr-button-primary,
+  .newsletter-form__submit,
+  .kl_reviews__reviews_list.kl_reviews__reviews_list button.kl_reviews__button,
+  button#checkout.cart__checkout-button.btn--primary,
+  #CartDrawer.f-cart-drawer__form button.btn--primary,
+  .f-cart-drawer__buttons .f-cart-drawer__form .btn--primary,
+  .cart__ctas
+    :is(
+      .btn--primary,
+      .spr-button,
+      .spr-button-primary,
+      .btn--primary--header,
+      .btn:not(.btn--plain):not(.btn--underline),
+      .btn--white
+    )
+):hover {
+  background-color: var(--notus-primary-solid-hover) !important;
+  color: var(--notus-primary-solid-text) !important;
+}
+
+/*
+ * Theme swipe layer: `assets/theme.css` (and `components.css`) — `.btn:not(.btn--plain):not(.btn--underline)::before,::after { content: ""; ... }`.
+ * That is not defined in this file; we can't “delete” another stylesheet’s rules without editing the theme.
+ * `content: none` means the pseudo-elements are not generated (no need for display/border resets).
+ */
+:is(
+  .btn--primary:not(.notus-header-donate__link),
+  .btn--primary--header:not(.notus-header-donate__link),
+  .btn:not(.btn--plain):not(.btn--underline):not(.notus-header-donate__link),
+  .btn--white,
+  .spr-button,
+  .spr-button-primary,
+  .newsletter-form__submit,
+  .kl_reviews__reviews_list.kl_reviews__reviews_list button.kl_reviews__button,
+  button#checkout.cart__checkout-button.btn--primary,
+  .cart__ctas .btn:not(.btn--plain):not(.btn--underline),
+  #CartDrawer.f-cart-drawer__form :is(a.btn, button.btn),
+  .f-cart-drawer__buttons .f-cart-drawer__form .btn:not(.btn--plain):not(.btn--underline)
+)::before,
+:is(
+  .btn--primary:not(.notus-header-donate__link),
+  .btn--primary--header:not(.notus-header-donate__link),
+  .btn:not(.btn--plain):not(.btn--underline):not(.notus-header-donate__link),
+  .btn--white,
+  .spr-button,
+  .spr-button-primary,
+  .newsletter-form__submit,
+  .kl_reviews__reviews_list.kl_reviews__reviews_list button.kl_reviews__button,
+  button#checkout.cart__checkout-button.btn--primary,
+  .cart__ctas .btn:not(.btn--plain):not(.btn--underline),
+  #CartDrawer.f-cart-drawer__form :is(a.btn, button.btn),
+  .f-cart-drawer__buttons .f-cart-drawer__form .btn:not(.btn--plain):not(.btn--underline)
+)::after {
+  content: none !important;
+}
+
+.cart__ctas
+  :is(
+    .btn--primary,
+    .spr-button,
+    .spr-button-primary,
+    .btn--primary--header,
+    .btn:not(.btn--plain):not(.btn--underline),
+    .btn--white
+  ) {
+  height: 53px !important;
+  width: 100%;
+}
+
+.notus-header-donate .notus-header-donate__link.btn--primary {
+  background-color: var(--notus-burgundy) !important;
+  border-radius: 3px !important;
+  color: #fff !important;
+  text-transform: uppercase !important;
+}
+
+.notus-header-donate .notus-header-donate__link.btn--primary:hover {
+  background-color: var(--notus-burgundy-hover-soft) !important;
+  color: #fff !important;
+}
+
+.notus-header-donate .notus-header-donate__link.btn--primary::before,
+.notus-header-donate .notus-header-donate__link.btn--primary::after {
+  content: none !important;
+}
+
+:is(
+  .btn--primary:not(.notus-header-donate__link),
+  .btn--primary--header:not(.notus-header-donate__link),
+  .btn:not(.btn--plain):not(.btn--underline):not(.notus-header-donate__link),
+  .btn--white,
+  .spr-button,
+  .spr-button-primary,
+  .newsletter-form__submit,
+  .kl_reviews__reviews_list.kl_reviews__reviews_list button.kl_reviews__button,
+  button#checkout.cart__checkout-button.btn--primary,
+  .cart__ctas
+    :is(
+      .btn--primary,
+      .spr-button,
+      .spr-button-primary,
+      .btn--primary--header,
+      .btn:not(.btn--plain):not(.btn--underline),
+      .btn--white
+    )
+):disabled {
+  cursor: default !important;
+  opacity: 0.5 !important;
+  pointer-events: none !important;
+  background-color: var(--notus-disabled-bg) !important;
+  border-color: var(--notus-disabled-border) !important;
+  color: var(--notus-disabled-text) !important;
+}
+
+:is(
+  .btn--primary:not(.notus-header-donate__link),
+  .btn--primary--header:not(.notus-header-donate__link),
+  .btn:not(.btn--plain):not(.btn--underline):not(.notus-header-donate__link),
+  .btn--white,
+  .spr-button,
+  .spr-button-primary,
+  .newsletter-form__submit,
+  .kl_reviews__reviews_list.kl_reviews__reviews_list button.kl_reviews__button,
+  button#checkout.cart__checkout-button.btn--primary,
+  #CartDrawer.f-cart-drawer__form button.btn,
+  .f-cart-drawer__buttons .f-cart-drawer__form .btn:not(.btn--plain):not(.btn--underline),
+  .cart__ctas .btn:not(.btn--plain):not(.btn--underline)
+):disabled::after {
+  content: none !important;
+}
+
+/* --- Newsletter form layout --- */
+
+.newsletter-form__wrapper input {
+  border: none !important;
+  border-bottom: 2px solid var(--color-text-body) !important;
+  height: 40px !important;
+  padding: 0 !important;
+  margin-right: 20px;
+}
+
+.newsletter-form__design-1 .newsletter-form__submit {
+  position: relative !important;
+  right: auto !important;
+  top: auto !important;
+}
+
+/*
+ * Homepage bottom row: newsletter (60%) + “Follow us” rich text (40%), side-by-side from md up.
+ * Do NOT target .shopify-section by ID — IDs change when the theme is duplicated or sections are re-added.
+ * Instead: set each section’s “Custom class” in the editor (or templates/index.json) to newsletter-footer
+ * and social-footer respectively; layout uses :has() on those class names inside .site-main.
+ */
+
+.site-main {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.site-main > .shopify-section {
+  width: 100%;
+}
+
+.site-main > .shopify-section:has(.newsletter-footer) {
+  background: var(--notus-cta-bg);
+  width: 100%;
+}
+
+.site-main > .shopify-section:has(.newsletter-footer) * {
+  background: none;
+}
+
+.site-main > .shopify-section:has(.newsletter-footer) h2 {
+  color: var(--notus-burgundy);
+}
+
+.site-main > .shopify-section:has(.social-footer) {
+  background: #306787;
+  width: 100%;
+}
+
+.site-main > .shopify-section:has(.social-footer) * {
+  background: none;
+  color: #fff;
+}
+
+@media (min-width: 769px) {
+  .site-main > .shopify-section:has(.newsletter-footer) {
+    padding-bottom: 60px;
+    padding-top: 60px;
+    width: 60%;
+  }
+
+  .site-main > .shopify-section:has(.social-footer) {
+    padding-bottom: 60px;
+    padding-top: 60px;
+    width: 40%;
+  }
+}
+
+div[data-tippy-root] {
+  display: none !important;
+}
+
+/*
+ * --- Footer (Notus) ---
+ * Column titles + help bar: `.site-footer__block-heading`, `.site-footer__contact h3` use theme heading tokens.
+ * Legacy live site set Londrina in `footer.css`; we keep overrides here so vendor `assets/footer.css` can stay stock.
+ * Loads: `footer.css` from section; this file is later in <head> — !important wins when needed.
+ * Liquid: `sections/footer.liquid` — search `NOTUS:footer` (charity line replaces `powered_by_link`).
+ */
+.site-footer__block-heading,
+.site-footer__contact h3 {
+  font-family: var(--font-heading-family) !important;
+  font-size: calc(var(--font-heading-scale, 1) * 2rem) !important;
+  font-style: var(--font-heading-style) !important;
+  font-weight: var(--font-heading-weight) !important;
+  text-transform: var(--font-heading-transform) !important;
+}
+
+/* --- Product page (PDP) --- */
+/* Theme `product.css` / utilities load in section order — `!important` + `.f-product-single__blocks` scope keeps Notus layout winning. */
+
+/* Variant picker: hide current selection text next to option label (see `variant-picker.liquid` `.selected-value`) */
+.variant-picker .selected-value {
+  display: none !important;
+}
+
+/* Button / swatch rows: hide option name label (`<label class="form__label">` — dropdowns use `form-label` instead) */
+.variant-picker__field .form__label {
+  display: none !important;
+}
+
+/* Price block: hide “Tax included.” (`shop.taxes_included` — main, featured, quickview) */
+.f-product-single__block-tax.text-subtext {
+  display: none !important;
+}
+
+/* Collapse gap when first block is empty (e.g. hidden title block) */
+.f-product-single__block:first-child:empty + .f-product-single__block {
+  margin-bottom: -1.2rem !important;
+  margin-top: 0 !important;
+}
+
+/* App block: `block.type` is `@app` → class contains `--@app` (escape not needed with attribute match) */
+.f-product-single__block[class*='block--@app'] {
+  margin: 0 !important;
+}
+
+.f-product-single__block--meta,
+.f-product-single__block--inventory_status {
+  margin-bottom: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-top: 1.4rem !important;
+}
+
+/* Meta block: label column (Product ref, availability, etc.) */
+.f-product-meta li span {
+  min-width: 75px !important;
+  margin-right: 10px !important;
+}
+
+.f-product-single__block--price {
+  margin: 1.4rem 0 0 !important;
+}
+
+/* Scoped to product column blocks (not product cards — see `.product-card .f-price` below) */
+.f-product-single__blocks .f-price {
+  align-items: center !important;
+  color: var(--color-product-price) !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  font-size: 1.8rem !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  position: relative !important;
+}
+
+.f-product-single__block.f-product-single__block--quantity_selector {
+  margin: 1.8rem 0 2.4rem !important;
+}
+
+.f-product-single__block .f-price {
+  font-size: 2.2em !important;
+}
+
+.custom-discount {
+  margin: 0 0 5px;
+  font-size: 14px;
+  color: var(--notus-error);
+  font-weight: 500;
+}
+
+.kl_reviews__star_rating_widget[aria-label*='null stars'] {
+  opacity: 0 !important;
+}
+
+/* Klaviyo reviews widget — summary title matches theme heading typography */
+h2.kl_reviews__summary__header {
+  font-family: var(--font-heading-family) !important;
+  font-size: var(--font-h2-size) !important;
+  font-style: var(--font-heading-style) !important;
+  font-weight: var(--font-heading-weight) !important;
+  text-transform: var(--font-heading-transform) !important;
+}
+
+/* Ask a question / Write a review — spacing between review action buttons */
+.kl_reviews__button_bar {
+  align-items: center;
+  column-gap: 2.5rem !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  row-gap: 1rem !important;
+}
+
+.f-product-single__block s.f-price-item.f-price-item--regular {
+  font-size: 1.8rem !important;
+}
+
+.product-card__image-wrapper .f-image {
+  aspect-ratio: 3 / 4 !important;
+}
+
+.f-column {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* --- Product cards (grid + complementary / quick-add) --- */
+
+.product-card {
+  flex-grow: 1;
+  padding-bottom: 70px !important;
+  position: relative !important;
+}
+
+@media (max-width: 767.98px) {
+  .product-card {
+    padding-bottom: 50px !important;
+  }
+}
+
+/* Theme Shopify reviews (product-rating) not used on cards — only Klaviyo widget below */
+.product-card .product-card__reviews {
+  display: none !important;
+}
+
+.product-card .product-card__info .f-price {
+  align-items: center;
+  color: var(--color-product-price);
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  position: relative;
+}
+
+.product-card .product-card__info .f-price .f-price-item {
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+}
+
+.product-card .product-card__info.text-right .f-price {
+  justify-content: flex-end;
+}
+
+.product-card__actions {
+  bottom: 0 !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  left: 0 !important;
+  right: auto !important;
+  opacity: 1 !important;
+  padding-bottom: 30px !important;
+  position: absolute !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 769px) {
+  .product-card__actions {
+    padding-bottom: 0 !important;
+  }
+}
+
+.product-card__actions .product-card__action-button {
+  width: auto !important;
+}
+
+.product-card__actions .product-card__action-icon {
+  display: none !important;
+}
+
+@media (max-width: 767.98px) {
+  .product-card__actions .product-card__action-button {
+    margin-right: auto !important;
+    margin-top: 10px !important;
+  }
+}
+
+.product-card__actions .product-card__atc:not(:disabled) {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+/* Badges on grid card image: top-start corner, row wrap (markup in `product-card__image-wrapper`) */
+.product-card .product-card__image-wrapper .product-card__badge {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0.5rem;
+  inset-inline-start: 1rem;
+  position: absolute;
+  top: 1rem;
+  z-index: 2;
+}
+
+/* Klaviyo reviews: in document flow under theme stars (was absolute when widget lived outside .product-card__info) */
+.product-card .product-card__info .klaviyo-star-rating-widget {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  margin-block-start: 0.4rem;
+  min-height: 1.5rem;
+}
+
+.product-card__badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 0.6rem;
+}
+
+.product-card__info.text-center .product-card__badges-row {
+  justify-content: center;
+}
+
+.product-card__info.text-right .product-card__badges-row {
+  justify-content: flex-end;
+}
+
+.product-card__promo.custom-discount {
+  margin-block-start: 0.4rem;
+  display: block;
+}
+
+.quick-add-enabled .product-card__wrapper .product-card__actions {
+  display: none !important;
+}
+
+.f-product-single__block--complementary .f-complementary-products .klaviyo-star-rating-widget button {
+  padding: 0 0 15px !important;
+}
+
+.f-product-single__block--complementary .f-complementary-products .klaviyo-star-rating-widget button[aria-label*='null'] {
+  display: none !important;
+}
+
+.f-product-single__block--complementary .f-complementary-products .klaviyo-star-rating-widget {
+  bottom: auto !important;
+  left: auto !important;
+  position: relative !important;
+  height: 35px;
+}
+
+.f-product-single__block--complementary .f-complementary-products .product-card__actions {
+  display: block !important;
+  padding-bottom: 0 !important;
+  position: relative !important;
+}
+
+.f-product-single__block--complementary .f-complementary-products .product-card__actions .product-card__atc {
+  width: auto !important;
+}
+
+.f-product-single__block--complementary .f-complementary-products .product-card.quick-add-enabled .f-product-form .product-card__atc:hover {
+  background-color: var(--notus-burgundy) !important;
+}
+
+.f-product-single__block--complementary .f-complementary-products .product-card__actions .product-card__atc-text {
+  display: block !important;
+  max-width: 100% !important;
+}
+
+.f-complementary-products .product-card {
+  background: none;
+  padding: 20px 20px 20px 150px !important;
+}
+
+.f-complementary-products .product-card .product-card__image-wrapper .f-image{
+  aspect-ratio: 3 / 3 !important;
+}
+
+.f-complementary-products .product-card__actions .product-card__atc-icon{
+  display: none !important;
+}
+
+@media (max-width: 769px) {
+  .f-complementary-products .flickity-page-dots {
+    bottom: -30px !important;
+    position: absolute !important;
+  }
+}
+
+.f-product-single__block--complementary .f-complementary-products .product-card.quick-add-enabled .product-card__info,
+.f-product-single__block--complementary .f-complementary-products .product-card.quick-view-enabled .product-card__info {
+  padding: 0;
+}
+
+.f-complementary-products .product-card__wrapper {
+  position: initial !important;
+}
+
+.f-complementary-products .product-card--list .product-card__image-wrapper {
+  height: 100%;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0;
+  width: 150px !important;
+}
+
+.f-complementary-products .product-card--list .product-card__image-wrapper img {
+  object-fit: contain !important;
+}
+
+.f-product-single__block.f-product-single__block--complementary .f-price {
+  font-size: 1.2em !important;
+}
+
+.f-product-single__block--complementary .text-product-title {
+  font-size: 20px;
+}
+
+.f-product-single__block--complementary.f-product-single__block s.f-price-item.f-price-item--regular {
+  font-size: 0.7em !important;
+}
+
+/* --- Cart / gift (choose design, Gift Aid) — tied to cart / line-item Liquid later --- */
+
+/*
+ * Slide-out basket above live chat / widgets (theme `.f-drawer` is z-index 999 in `drawer-component.css`).
+ */
+#Drawer-Cart.f-drawer.f-drawer-cart {
+  z-index: 9999999999 !important;
+}
+
+/*
+ * Cart drawer footer: pinned subtotal + CTAs; scroll Gift Aid / choose-design / collapsibles above.
+ * Markup: `cart-drawer.liquid` (.f-cart-drawer__footer-scroll, .cart-inner-wrapper, .f-cart-drawer__footer-pin).
+ */
+.f-cart-drawer__inner {
+  min-height: 0;
+}
+
+.f-drawer__content > cart-drawer.f-cart-drawer {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.f-cart-drawer .f-drawer__scroller.scroll-container {
+  min-height: 200px;
+}
+
+.f-cart-drawer .f-drawer__footer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: min(52dvh, 28rem);
+  overflow: hidden;
+  padding-top: 1.3rem;
+  padding-bottom: 0;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+@media (min-width: 768px) {
+  .f-cart-drawer .f-drawer__footer {
+    max-height: min(48dvh, 32rem);
+  }
+}
+
+.f-cart-drawer .f-cart-drawer__footer-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-bottom: calc(16rem + env(safe-area-inset-bottom, 0px));
+}
+
+.f-cart-drawer .cart-inner-wrapper {
+  display: block;
+}
+
+.f-cart-drawer .f-cart-drawer__footer-pin {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 2;
+  padding: 1rem 2rem calc(2.4rem + env(safe-area-inset-bottom, 0px));
+  background-color: var(--color-background, #fff);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Personalisation line items (`snippets/notus-cart-line-item-properties.liquid`) — legacy cart-drawer.css / cart.css */
+.f-cart-drawer__product-options:last-child {
+  margin-bottom: 0;
+}
+
+.f-cart-drawer__product-options ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.f-cart-drawer__product-options ul li {
+  font-size: 1.2rem;
+  margin-bottom: 0;
+  opacity: 0.8;
+}
+
+.f-cart-drawer__product-options .cart-prop-heading {
+  margin-bottom: 5px;
+}
+
+/* Main cart page: same list reset if `.line-item-properties` is used */
+.f-cart-item__details ul.line-item-properties {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.f-cart-item__details ul.line-item-properties li {
+  font-size: 1.2rem;
+  margin-bottom: 0;
+  opacity: 0.8;
+}
+
+.f-cart-item__details .cart-prop-heading {
+  font-size: 1.2rem;
+  margin-bottom: 0;
+  margin-top: 10px;
+}
+
+.choose-design-wrapper {
+  background: var(--notus-cta-bg);
+}
+
+.f-cart .choose-design-wrapper {
+  width: 100%;
+}
+
+.choose-design-copy-col,
+.choose-design-btn-col,
+.gift-aid-heading,
+.gift-aid-logo,
+.gift-aid-section label,
+.gift-aid-section .small-text {
+  box-sizing: border-box;
+  margin: auto;
+  padding: 5px;
+}
+
+.choose-design-copy-col,
+.gift-aid-heading {
+  flex: 1;
+}
+
+.choose-design-copy-col p,
+.gift-aid-section,
+.gift-aid-section label {
+  font-size: 13px;
+}
+
+.choose-design-btn-col,
+.gift-aid-logo {
+  flex: 0 0 auto;
+}
+
+.choose-design-btn-col {
+  padding-right: 10px;
+}
+
+@media (max-width: 600px) {
+  .choose-design-copy-col,
+  .choose-design-btn-col {
+    width: 100%;
+  }
+}
+
+.gift-aid-section,
+.choose-design-wrapper {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+
+.gift-aid-section {
+  background: var(--notus-neutral-bg);
+  box-sizing: border-box;
+  margin-top: 20px;
+}
+
+.gift-aid-heading p {
+  color: var(--notus-burgundy);
+  font-size: 15px;
+}
+
+.gift-aid-section .small-text {
+  font-size: 9px;
+  margin: 0;
+  width: 100%;
+}
+
+.gift-aid-section label {
+  display: block;
+  margin: 5px 0;
+  padding-left: 35px;
+  position: relative;
+  width: 100%;
+}
+
+.gift-aid-section input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  left: 5px;
+  position: absolute;
+  top: 7px;
+}
+
+/* Main cart: marketing preference checkboxes (`snippets/notus-cart-customer-preferences.liquid`) */
+.customer-preferences {
+  max-width: 800px;
+  margin-top: 40px;
+}
+
+.customer-preferences h3 {
+  margin-bottom: 20px;
+}
+
+/* Heading-only strip above totals (`sections/main-cart-footer.liquid` — matches prefs markup, scoped layout). */
+.cart__footer-wrapper .f-cart__subtotal .customer-preferences.notus-cart-checkout-heading {
+  margin-top: 0;
+  max-width: none;
+}
+
+label.checkbox-styles {
+  display: block;
+  margin-bottom: 10px;
+  padding-left: 30px;
+  position: relative;
+}
+
+label.checkbox-styles:last-of-type {
+  margin-bottom: 0;
+}
+
+label.checkbox-styles input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  left: 0;
+  position: absolute;
+  top: 2px;
+}
+
+/*
+ * NOTUS: Gift Aid + prefs in cart footer left column (`sections/main-cart-footer.liquid`), `form="cart"`.
+ */
+.cart__footer-wrapper {
+  margin-top: 10px;
+}
+
+.cart__footer-wrapper .f-cart__addons {
+  margin-top: 0;
+}
+
+@media (min-width: 769px) {
+  .notus-cart-checkout-heading h3 {
+    text-align: right;
+  }
+}
+
+.notus-cart-footer-column .gift-aid-section {
+  margin-top: 0;
+}
+
+.notus-cart-footer-column .customer-preferences {
+  margin-top: 2rem;
+  max-width: none;
+}
+
+@media (max-width: 767.98px) {
+  .cart__footer-wrapper .f-cart__addons {
+    padding-inline-end: 0;
+  }
+
+  /* Clear split between opt-ins (addons column) and totals / checkout */
+  .cart__footer-wrapper .f-cart__footer .f-cart__subtotal {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border, #ddd);
+  }
+
+  .notus-cart-footer-column .customer-preferences {
+    margin-top: 2.5rem;
+  }
+}
+
+/* --- Rich text / social --- */
+
+.rich-text .social-links {
+  margin: 10px -8px 0;
+}
+
+.rich-text .social-links .icon-setting--medium {
+  width: 25px;
+  height: 25px;
+}
+
+/* --- Third-party apps --- */
+
+.klaviyo-star-rating-widget button {
+  padding: 0 0 5px !important;
+}
+
+.restock-alerts-modal-wrapper .notifyButtonStyle,
+.restock-alerts-modal-wrapper .submitButtonStyle {
+  border-radius: 0 !important;
+}
+
+/* --- PDP personalisation + variant radios (legacy Notus; see `notus-product-personalisation.liquid`) --- */
+
+.notus-form-wrapper {
+  width: 100%;
+}
+
+/* Section titles inside gift panels — not theme `.h5` (keeps typography independent of heading scale) */
+.notus-form__heading {
+  color: var(--color-foreground, #111);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+}
+
+/*
+ * Card-type options (`.notus-custom-radios` on `.variant-picker__option-values`):
+ * Theme `product.css` styles button pickers with hidden radios (clip), bordered labels, and
+ * inverted colors on :checked/:hover. Legacy PDP used visible radios + plain burgundy text.
+ * These rules override only inside `.notus-custom-radios`.
+ *
+ * IMPORTANT: `product.css` is loaded from `sections/main-product.liquid` (body), *after*
+ * this file (head). Without `!important` on clip/size/position, theme rules win and radios
+ * stay 1×1px clipped.
+ */
+.notus-custom-radios.variant-picker__option-values:not(.notus-custom-radios-thumbs) {
+  align-items: stretch;
+  display: block;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin-top: 20px;
+}
+
+.notus-custom-radios .variant-picker__input {
+  min-width: 0;
+  overflow: visible !important;
+}
+
+.notus-custom-radios .variant-picker__option {
+  background: transparent !important;
+  display: block;
+  margin: 10px 0;
+  overflow: visible !important;
+  padding: 0 0 0 30px;
+  position: relative;
+}
+
+/* Undo `product.css` visually-hidden radios (clip + 1px) — must beat late-loaded product.css */
+.notus-custom-radios .variant-picker__option input[type='radio'] {
+  accent-color: var(--notus-burgundy);
+  background: transparent !important;
+  border: none !important;
+  clip: auto !important;
+  clip-path: none !important;
+  cursor: pointer;
+  flex: none !important;
+  height: 18px !important;
+  left: 0 !important;
+  margin: 0 !important;
+  max-height: none !important;
+  max-width: none !important;
+  min-height: 18px !important;
+  min-width: 18px !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  position: absolute !important;
+  top: 4px !important;
+  width: 18px !important;
+  -webkit-appearance: radio !important;
+  appearance: auto !important;
+}
+
+/* Strip button-picker chrome: plain label text only */
+.notus-custom-radios .variant-picker__option-button,
+.notus-custom-radios .variant-picker__option-button--button {
+  align-items: unset !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #81154f !important;
+  display: block !important;
+  font-size: 18px !important;
+  justify-content: unset !important;
+  line-height: 1.3;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  text-align: inherit !important;
+  transition: none !important;
+  vertical-align: baseline !important;
+}
+
+.notus-custom-radios .variant-picker__input input[type='radio'] + label:hover,
+.notus-custom-radios .variant-picker__input input[type='radio'] + label:hover.variant-picker__option-button--button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  color: #81154f !important;
+}
+
+.notus-custom-radios .variant-picker__input input[type='radio']:checked + label,
+.notus-custom-radios .variant-picker__input input[type='radio']:checked + label.variant-picker__option-button--button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  color: #81154f !important;
+}
+
+/* Helper line(s) under each option — black, smaller (metafield `custom.variant_description`) */
+.notus-custom-radios .variant-description,
+.notus-custom-radios .variant-description p {
+  color: var(--color-foreground, #222);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 0.35em 0 0;
+}
+
+.notus-custom-radios .variant-description.rte {
+  color: var(--color-foreground, #222);
+}
+
+.notus-custom-radios .variant-description.rte ul {
+  list-style: disc;
+  margin: 0.35em 0 0 1.25em;
+  padding-left: 0;
+}
+
+.notus-form {
+  background: rgba(129, 21, 79, 0.02);
+  border: 1px solid var(--notus-burgundy);
+  border-radius: 5px;
+  height: auto;
+  max-height: 0;
+  opacity: 0;
+  padding: 0 30px;
+  transition: all 0.2s ease-in-out;
+  visibility: hidden;
+}
+
+.notus-form.form-visible {
+  margin-top: 20px;
+  max-height: 800px;
+  opacity: 1;
+  padding: 30px;
+  visibility: visible;
+}
+
+.notus-form label,
+.notus-form input {
+  display: block;
+  margin: 0 0 10px;
+}
+
+.notus-form-row-wrapper {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-left: -10px;
+  margin-right: -10px;
+}
+
+.notus-form-row {
+  padding: 0 10px;
+  width: 100%;
+}
+
+.notus-form-row.fifty {
+  width: 50%;
+}
+
+@media (max-width: 749px) {
+  .notus-form-row.fifty {
+    width: 100%;
+  }
+}
+
+.notus-form-row:last-child {
+  margin-bottom: 0;
+}
+
+.notus-form input,
+.notus-form textarea {
+  appearance: none;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+  color: var(--color-text-body);
+  height: 40px !important;
+  outline: 0 !important;
+  padding: 0 15px;
+  width: 100%;
+  -webkit-appearance: none;
+}
+
+.notus-form textarea {
+  height: 100px !important;
+  padding: 15px;
+}
+
+/* --- Variant picker (thumbs; used with Liquid/JS) --- */
+
+/*
+ * Theme `product.css` sets `.variant-picker__option-values { gap: 1.2rem }`.
+ * With three items at `width: 33%`, that gap makes the row overflow → only 2 columns + empty space.
+ * Reset gap here (loaded in head — needs !important to beat body `product.css`).
+ */
+.notus-custom-radios-thumbs {
+  align-items: stretch;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 !important;
+  margin: -5px;
+}
+
+.notus-custom-radios-thumbs .variant-picker__option {
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: 0 0 33.333%;
+  margin: 0 !important;
+  max-width: 33.333%;
+  min-width: 0;
+  padding: 5px !important;
+  width: 33.333%;
+}
+
+.notus-custom-radios-thumbs .variant-picker__option input {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.notus-custom-radios-thumbs .variant-picker__option label {
+  aspect-ratio: 1 / 1;
+  border: 4px solid transparent !important;
+  box-sizing: border-box;
+  display: block;
+  padding: 4px;
+  width: 100%;
+}
+
+.notus-custom-radios-thumbs .variant-picker__option label img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Selected thumb (`#81154f` = `--notus-burgundy`); !important beats late-loaded `product.css` */
+.notus-custom-radios-thumbs input[type='radio']:checked + label {
+  border-color: #81154f !important;
+}
+
+/* --- Password page: anchor buttons (`layout/password.liquid` → `body.f-password`) --- */
+.f-password a.button:hover {
+  color: #fff;
+}
+
+.f-password a.button:hover path {
+  fill: #fff;
+}
+
+.f-password .button.subdued {
+  color: #fff;
+}
+
+.f-password .button.subdued path {
+  fill: #fff;
+}
+
+/* `<shopify-account>` sheet: white on `.button` only — see `notus-custom-js.js` (shadow-injected styles) */
+
+/****** Crazy Egg Tests */
+
+.cart-template > h2{
+  margin-bottom: 30px;
+  text-align: center;
+}
+/* ── OFFERS SIDEBAR ── */
+#ob-trigger.ob-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 4px;
+  padding-inline: 20px;
+  background: var(--notus-burgundy);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-family: var(--font-heading-family);
+  font-size: 1.8rem;
+  font-weight: var(--font-heading-weight);
+  font-style: var(--font-heading-style);
+  letter-spacing: var(--font-heading-spacing, normal);
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+  transition: background 0.15s ease;
+}
+
+/* Match store font stack and size */
+.ob-header__title {
+  font-family: var(--font-heading-family) !important;
+  font-weight: var(--font-heading-weight) !important;
+  font-size: 2.4rem !important;
+  text-transform: uppercase;
+}
+
+.ob-header__subtitle {
+  font-family: inherit;
+  font-size: 1.4rem !important;
+}
+
+.ob-item__label {
+  font-family: var(--font-body-family) !important;
+  font-size: 1.6rem !important;
+  font-weight: 600 !important;
+}
+
+#ob-trigger.ob-trigger:hover {
+  background: var(--notus-burgundy-hover-soft);
+}
+
+/* Two-row header layout */
+.site-header__inner--two-row {
+  flex-direction: column;
+  padding-block: 0;
+}
+
+.site-header__row-top {
+  width: 100%;
+  padding-block: 0.8rem;
+}
+
+.site-header__row-nav {
+  width: 100%;
+  padding-block: 0.4rem;
+  justify-content: center;
+}
+
+/* Hide offers button on mobile — handled by mobile nav drawer */
+@media (max-width: 1023.98px) {
+  .site-header__offers-btn {
+    display: none !important;
+  }
+/* Mobile nav: full-width VIEW OFFERS button */
+.f-mobile-nav__offers {
+  padding: 1rem 1.6rem 0.5rem;
+}
+
+.ob-trigger--mobile {
+  display: flex !important;
+  width: 100%;
+  justify-content: center;
+  padding-block: 0.85rem !important;
+  padding-inline: 1rem !important;
+  font-size: 1.8rem !important;
+  border-radius: 3px !important;
+}
+
+/* Mobile nav: donate button */
+.f-mobile-nav__donate {
+  padding: 0 1.6rem 1rem;
+}
+
+.f-mobile-nav__donate .notus-header-donate {
+  margin-inline-start: 0;
+  width: 100%;
+}
+
+.f-mobile-nav__donate .notus-header-donate__link {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+/* Grey background on the drawer */
+.ob-drawer {
+  background: #f5f5f0 !important;
+}
+
+/* White cards with more padding and spacing */
+.ob-list {
+  padding: 1.2rem 1.2rem !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.ob-item {
+  margin-bottom: 0 !important;
+  border-radius: 14px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.ob-item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+}
+
+.ob-item__row {
+  padding: 1.1rem 1.2rem !important;
+  gap: 1.1rem !important;
+}
+
+/* Centred label text */
+.ob-item__label {
+  text-align: left;
+  line-height: 1.4 !important;
+}
+
+/* Larger thumbnails with rounded corners like Wild */
+.ob-item__thumb {
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 10px !important;
+  flex-shrink: 0;
+}
+
+.ob-item__thumb img {
+  width: 64px !important;
+  height: 64px !important;
+}
+
+/* Header area matches grey background */
+.ob-header {
+  background: #f5f5f0;
+  border-bottom: none !important;
+  padding: 1.6rem 1.4rem 0.8rem !important;
+}
+
+.ob-header__title {
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  color: #1c1d1b !important;
+  text-transform: uppercase;
+}
+
+.ob-header__subtitle {
+  font-size: 0.85rem !important;
+  color: #1c1d1b !important;
+}
+
+}
