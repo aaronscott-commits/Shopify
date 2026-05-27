@@ -1,0 +1,271 @@
+{% comment %}
+  Offers Sidebar — App Embed Block
+  Target: body (injected before </body> on every page)
+  Merchants activate via: Theme Editor → Theme Settings → App Embeds
+{% endcomment %}
+
+<!-- Offers Sidebar: Trigger Button -->
+<button
+  id="ob-trigger"
+  class="ob-trigger"
+  aria-label="{{ block.settings.button_label | escape }}"
+  aria-expanded="false"
+  aria-controls="ob-drawer"
+>
+  {{- block.settings.button_label | escape -}}
+</button>
+
+<!-- Offers Sidebar: Overlay + Drawer -->
+<div id="ob-overlay" class="ob-overlay" role="none">
+  <div class="ob-backdrop" aria-hidden="true"></div>
+
+  <aside
+    id="ob-drawer"
+    class="ob-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ block.settings.sidebar_title | escape }}"
+    tabindex="-1"
+  >
+    <!-- Drawer Header -->
+    <div class="ob-header">
+      <div>
+        <p class="ob-header__title">{{ block.settings.sidebar_title | escape }}</p>
+        {%- if block.settings.sidebar_subtitle != blank -%}
+          <p class="ob-header__subtitle">{{ block.settings.sidebar_subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+      <button class="ob-close" aria-label="Close offers">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M1 1L17 17M17 1L1 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Offer Items List -->
+    <ul class="ob-list" id="ob-list" role="list"></ul>
+
+  </aside>
+</div>
+
+<!-- Pass settings + offer data to JS -->
+<script>
+  window.__OB_CONFIG__ = {
+    buttonBg:       {{ block.settings.button_bg | json }},
+    buttonColor:    {{ block.settings.button_text_color | json }},
+    buttonRadius:   {{ block.settings.button_radius }},
+    headerSelector: {{ block.settings.header_selector | default: '' | json }},
+    items: [
+      {%- if block.settings.offer_1_label != blank -%}
+      {
+        label: {{ block.settings.offer_1_label | json }},
+        img: '{% if block.settings.offer_1_image != blank %}https:{{ block.settings.offer_1_image | image_url: width: 120 }}{% endif %}',
+        link:  {{ block.settings.offer_1_link | default: '' | json }},
+        desc:  {{ block.settings.offer_1_desc | default: '' | json }}
+      },
+      {%- endif -%}
+      {%- if block.settings.offer_2_label != blank -%}
+      {
+        label: {{ block.settings.offer_2_label | json }},
+       img: '{% if block.settings.offer_2_image != blank %}https:{{ block.settings.offer_2_image | image_url: width: 120 }}{% endif %}',
+        link:  {{ block.settings.offer_2_link | default: '' | json }},
+        desc:  {{ block.settings.offer_2_desc | default: '' | json }}
+      },
+      {%- endif -%}
+      {%- if block.settings.offer_3_label != blank -%}
+      {
+        label: {{ block.settings.offer_3_label | json }},
+        img: '{% if block.settings.offer_3_image != blank %}https:{{ block.settings.offer_3_image | image_url: width: 120 }}{% endif %}',
+        link:  {{ block.settings.offer_3_link | default: '' | json }},
+        desc:  {{ block.settings.offer_3_desc | default: '' | json }}
+      },
+      {%- endif -%}
+      {%- if block.settings.offer_4_label != blank -%}
+      {
+        label: {{ block.settings.offer_4_label | json }},
+        img: '{% if block.settings.offer_4_image != blank %}https:{{ block.settings.offer_4_image | image_url: width: 120 }}{% endif %}',
+        link:  {{ block.settings.offer_4_link | default: '' | json }},
+        desc:  {{ block.settings.offer_4_desc | default: '' | json }}
+      },
+      {%- endif -%}
+      {%- if block.settings.offer_5_label != blank -%}
+      {
+        label: {{ block.settings.offer_5_label | json }},
+        img: '{% if block.settings.offer_5_image != blank %}https:{{ block.settings.offer_5_image | image_url: width: 120 }}{% endif %}',
+        link:  {{ block.settings.offer_5_link | default: '' | json }},
+        desc:  {{ block.settings.offer_5_desc | default: '' | json }}
+      },
+      {%- endif -%}
+    ]
+  };
+</script>
+
+{{ 'offers-sidebar.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'offers-sidebar.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Offers Sidebar",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Enable Offers Sidebar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "VIEW OFFERS"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background colour",
+      "default": "#6B2D6B"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text colour",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Button corner radius",
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "sidebar_title",
+      "label": "Sidebar title",
+      "default": "Offers"
+    },
+    {
+      "type": "text",
+      "id": "sidebar_subtitle",
+      "label": "Sidebar subtitle",
+      "default": "Check out our latest deals"
+    },
+    {
+      "type": "text",
+      "id": "header_selector",
+      "label": "Header CSS selector (advanced)",
+      "info": "Leave blank for auto-detection. If the button appears in the wrong place enter a CSS selector e.g. .header__left"
+    },
+    {
+      "type": "text",
+      "id": "offer_1_label",
+      "label": "Offer 1 label",
+      "default": "Get up to 50% off outlet stock"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_1_image",
+      "label": "Offer 1 image"
+    },
+    {
+      "type": "url",
+      "id": "offer_1_link",
+      "label": "Offer 1 link"
+    },
+    {
+      "type": "textarea",
+      "id": "offer_1_desc",
+      "label": "Offer 1 description (if no link)"
+    },
+    {
+      "type": "text",
+      "id": "offer_2_label",
+      "label": "Offer 2 label",
+      "default": "Refer a friend and earn rewards"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_2_image",
+      "label": "Offer 2 image"
+    },
+    {
+      "type": "url",
+      "id": "offer_2_link",
+      "label": "Offer 2 link"
+    },
+    {
+      "type": "textarea",
+      "id": "offer_2_desc",
+      "label": "Offer 2 description (if no link)"
+    },
+    {
+      "type": "text",
+      "id": "offer_3_label",
+      "label": "Offer 3 label",
+      "default": "Save 20% when you bundle"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_3_image",
+      "label": "Offer 3 image"
+    },
+    {
+      "type": "url",
+      "id": "offer_3_link",
+      "label": "Offer 3 link"
+    },
+    {
+      "type": "textarea",
+      "id": "offer_3_desc",
+      "label": "Offer 3 description (if no link)",
+      "default": "Choose any 3 products and save 20% automatically at checkout."
+    },
+    {
+      "type": "text",
+      "id": "offer_4_label",
+      "label": "Offer 4 label",
+      "default": "Subscribe and save 20%"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_4_image",
+      "label": "Offer 4 image"
+    },
+    {
+      "type": "url",
+      "id": "offer_4_link",
+      "label": "Offer 4 link"
+    },
+    {
+      "type": "textarea",
+      "id": "offer_4_desc",
+      "label": "Offer 4 description (if no link)",
+      "default": "Select Subscribe and Save on any product page to get 20% off every order."
+    },
+    {
+      "type": "text",
+      "id": "offer_5_label",
+      "label": "Offer 5 label"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_5_image",
+      "label": "Offer 5 image"
+    },
+    {
+      "type": "url",
+      "id": "offer_5_link",
+      "label": "Offer 5 link"
+    },
+    {
+      "type": "textarea",
+      "id": "offer_5_desc",
+      "label": "Offer 5 description (if no link)"
+    }
+  ]
+}
+{% endschema %}

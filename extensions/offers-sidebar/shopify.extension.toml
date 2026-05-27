@@ -1,0 +1,7 @@
+api_version = "2025-01"
+uid = "71de1f30-057f-aa39-c342-043bebe7cf404f01d503"
+
+[[extensions]]
+type = "theme"
+name = "Offers Sidebar"
+handle = "offers-sidebar"

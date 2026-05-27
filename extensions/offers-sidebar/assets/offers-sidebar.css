@@ -1,0 +1,309 @@
+/* ==============================================
+   Offers Sidebar — CSS Asset
+   All styles scoped to .ob- prefix
+============================================== */
+
+/* ── Trigger Button ── */
+.ob-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 4px;
+  padding-inline: 20px;
+  background: var(--ob-btn-bg, #6B2D6B);
+  color: var(--ob-btn-color, #fff);
+  border: none;
+  border-radius: var(--ob-btn-radius, 3px);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+  position: relative;
+  z-index: 1;
+  align-self: center;
+}
+
+.ob-trigger:hover {
+  opacity: 0.85;
+}
+
+.ob-trigger:focus-visible {
+  outline: 2px solid var(--ob-btn-bg, #6B2D6B);
+  outline-offset: 3px;
+}
+
+/* ── Overlay ── */
+.ob-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.ob-overlay.is-open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* ── Backdrop ── */
+.ob-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.ob-overlay.is-open .ob-backdrop {
+  opacity: 1;
+}
+
+/* ── Drawer Panel ── */
+.ob-drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(380px, 90vw);
+  height: 100%;
+  background: #f5f5f0;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-110%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 6px 0 32px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  outline: none;
+}
+
+.ob-overlay.is-open .ob-drawer {
+  transform: translateX(0);
+}
+
+/* Body scroll lock */
+body.ob-locked {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* ── Drawer Header ── */
+.ob-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.6rem 1.4rem 0.8rem;
+  border-bottom: none;
+  flex-shrink: 0;
+  background: #f5f5f0;
+}
+
+.ob-header__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1c1d1b;
+  margin: 0 0 0.2rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ob-header__subtitle {
+  font-size: 0.84rem;
+  color: #1c1d1b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ── Close Button ── */
+.ob-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #444;
+  padding: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 0.15s;
+  font-size: 0;
+}
+
+.ob-close:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.ob-close:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+/* ── Offer List ── */
+.ob-list {
+  list-style: none;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.ob-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ob-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+}
+
+/* ── Offer Card ── */
+.ob-item {
+  border: none;
+  border-radius: 14px;
+  margin-bottom: 0;
+  overflow: hidden;
+  background: #fff;
+  transition: box-shadow 0.15s;
+}
+
+.ob-item:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Card Row ── */
+.ob-item__row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: #111;
+  width: 100%;
+  box-sizing: border-box;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.ob-item__row:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: -2px;
+  border-radius: 13px;
+}
+
+/* ── Thumbnail ── */
+.ob-item__thumb {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f3f3f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ob-item__thumb img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  display: block;
+}
+
+.ob-item__thumb-icon {
+  color: #bbb;
+  display: flex;
+}
+
+/* ── Label ── */
+.ob-item__label {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #111;
+}
+
+/* ── Chevron / Arrow Icon ── */
+.ob-item__icon {
+  flex-shrink: 0;
+  color: #999;
+  display: flex;
+  transition: transform 0.2s ease;
+}
+
+.ob-item.is-open .ob-item__icon {
+  transform: rotate(180deg);
+}
+
+/* ── Expandable Body ── */
+.ob-item__body {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.25s ease;
+}
+
+.ob-item.is-open .ob-item__body {
+  max-height: 300px;
+}
+
+.ob-item__body-inner {
+  padding: 0 1rem 0.9rem;
+  border-top: 1px solid #f0f0f0;
+  font-size: 0.84rem;
+  color: #555;
+  line-height: 1.55;
+}
+
+.ob-item__body-inner p {
+  margin: 0.65rem 0 0;
+}
+
+/* ── Mobile: Bottom Sheet ── */
+@media (max-width: 480px) {
+  .ob-drawer {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 82vh;
+    border-radius: 18px 18px 0 0;
+    transform: translateY(110%);
+    box-shadow: 0 -6px 32px rgba(0, 0, 0, 0.14);
+  }
+
+  .ob-overlay.is-open .ob-drawer {
+    transform: translateY(0);
+  }
+
+  .ob-trigger {
+    font-size: 0.75rem;
+    padding: 0.5em 1em;
+  }
+}
+
+/* ── Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .ob-drawer,
+  .ob-backdrop,
+  .ob-item__body,
+  .ob-item__icon {
+    transition: none;
+  }
+}

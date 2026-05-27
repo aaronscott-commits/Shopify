@@ -1,0 +1,29 @@
+api_version = "2026-04"
+
+[[extensions]]
+name = "donation-block"
+handle = "donation-block"
+type = "ui_extension"
+uid = "27d60f8d-d4e8-b450-1a3f-ec31586a3756db02709f"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "$app"
+key = "requestedFreeGift"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+  key = "heading"
+  type = "single_line_text_field"
+  name = "Block heading"
+
+  [[extensions.settings.fields]]
+  key = "body"
+  type = "multi_line_text_field"
+  name = "Donation copy"

@@ -1,0 +1,45 @@
+api_version = "2026-04"
+
+[[extensions]]
+name = "Gift Aid Block"
+handle = "gift-aid-block"
+type = "ui_extension"
+uid = "72bb30c4-cc18-280f-e9c6-bda23fd3ce11380219ac"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+api_access = true
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+  key = "heading"
+  type = "single_line_text_field"
+  name = "Block heading"
+
+  [[extensions.settings.fields]]
+  key = "subheading"
+  type = "single_line_text_field"
+  name = "Subheading"
+
+  [[extensions.settings.fields]]
+  key = "intro"
+  type = "multi_line_text_field"
+  name = "Intro copy"
+
+  [[extensions.settings.fields]]
+  key = "yes_declaration"
+  type = "multi_line_text_field"
+  name = "YES declaration text"
+
+  [[extensions.settings.fields]]
+  key = "no_declaration"
+  type = "multi_line_text_field"
+  name = "NO declaration text"
+
+  [[extensions.settings.fields]]
+  key = "success_message"
+  type = "single_line_text_field"
+  name = "Success message"
